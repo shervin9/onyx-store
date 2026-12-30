@@ -30,9 +30,9 @@ main() {
   command -v systemctl >/dev/null || fail "systemd is needed."
 
   export DEBIAN_FRONTEND=noninteractive
-  if ! command -v python3 >/dev/null || ! command -v curl >/dev/null || ! command -v ip >/dev/null; then
+  if ! command -v python3 >/dev/null || ! command -v curl >/dev/null || ! command -v ip >/dev/null || ! command -v ssh-keygen >/dev/null; then
     echo "▸ Installing required packages"
-    apt-get update -qq && apt-get install -y -qq python3 curl ca-certificates iproute2 >/dev/null
+    apt-get update -qq && apt-get install -y -qq python3 curl ca-certificates iproute2 openssh-client >/dev/null
   fi
   if ! docker compose version >/dev/null 2>&1; then
     echo "▸ Installing Docker"
